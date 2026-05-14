@@ -1,0 +1,194 @@
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="navbar-left" bindtap="cancel">
+      <text class="navbar-back-icon">‹</text>
+    </view>
+    <text class="navbar-title">{{navTitles[currentStep]}}</text>
+    <view class="navbar-right"></view>
+  </view>
+
+  <!-- ── 步骤0: 选择设备类型 ── -->
+  <view class="step-wrap" wx:if="{{currentStep === 0}}">
+    <view class="step-hero">
+      <view class="hero-icon-wrap">
+        <text class="hero-icon">＋</text>
+      </view>
+      <text class="step-title">选择设备类型</text>
+      <text class="step-subtitle">请选择您要添加的设备</text>
+    </view>
+
+    <view class="loading-wrap" wx:if="{{isLoading}}">
+      <view class="spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view class="device-type-list" wx:if="{{!isLoading && deviceTypeList.length > 0}}">
+      <view
+        class="device-type-card"
+        wx:for="{{deviceTypeList}}"
+        wx:key="id"
+        bindtap="selectDeviceType"
+        data-device="{{item}}"
+      >
+        <view class="card-icon-wrap">
+          <text class="card-icon">📡</text>
+        </view>
+        <view class="card-info">
+          <text class="card-name">{{item.name}}</text>
+          <text class="card-desc">{{item.description || '点击选择此设备'}}</text>
+        </view>
+        <text class="card-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!isLoading && deviceTypeList.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无可用设备</text>
+      <view class="action-btn outline-btn" bindtap="loadDeviceTypes">重新加载</view>
+    </view>
+  </view>
+
+  <!-- ── 步骤1: 扫码连接 ── -->
+  <view class="step-wrap" wx:if="{{currentStep === 1}}">
+    <view class="step-hero">
+      <view class="hero-icon-wrap purple">
+        <text class="hero-icon">📷</text>
+      </view>
+      <text class="step-title">扫码连接</text>
+      <text class="step-subtitle">扫描设备背面的二维码</text>
+    </view>
+    <view class="qr-frame">
+      <view class="qr-corner tl"></view>
+      <view class="qr-corner tr"></view>
+      <view class="qr-corner bl"></view>
+      <view class="qr-corner br"></view>
+      <text class="qr-placeholder-icon">⬜</text>
+      <text class="qr-hint">将二维码对准框内</text>
+    </view>
+    <view class="btn-group">
+      <view class="action-btn primary-btn" bindtap="scanQRCode">开始扫描</view>
+    </view>
+  </view>
+
+  <!-- ── 步骤2: 蓝牙连接 ── -->
+  <view class="step-wrap" wx:if="{{currentStep === 2}}">
+    <view class="step-hero">
+      <view class="hero-icon-wrap blue">
+        <text class="hero-icon">🔵</text>
+      </view>
+      <text class="step-title">蓝牙连接</text>
+      <text class="step-subtitle">搜索附近的智能设备</text>
+    </view>
+    <view class="searching-wrap" wx:if="{{isConnecting}}">
+      <view class="pulse-ring"></view>
+      <view class="pulse-ring delay1"></view>
+      <view class="pulse-ring delay2"></view>
+      <text class="searching-label">正在搜索设备...</text>
+    </view>
+    <view wx:if="{{!isConnecting}}">
+      <view class="ble-list" wx:if="{{bleDevices.length > 0}}">
+        <view
+          class="ble-item"
+          wx:for="{{bleDevices}}"
+          wx:key="deviceId"
+          bindtap="connectBleDevice"
+          data-device="{{item}}"
+        >
+          <view class="ble-icon">📶</view>
+          <view class="ble-info">
+            <text class="ble-name">{{item.name || '未知设备'}}</text>
+            <text class="ble-mac">{{item.deviceId}}</text>
+          </view>
+          <view class="tag-btn">连接</view>
+        </view>
+      </view>
+      <view class="empty-state" wx:if="{{bleDevices.length === 0}}">
+        <text class="empty-icon">🔍</text>
+        <text class="empty-text">未发现设备</text>
+        <text class="empty-hint">请确保设备已开机并开启蓝牙</text>
+      </view>
+      <view class="action-btn outline-btn mt-30" bindtap="startBluetoothSearch">重新搜索</view>
+    </view>
+  </view>
+
+  <!-- ── 步骤3: WiFi 引导页（参考安卓设计） ── -->
+  <view class="step-wrap" wx:if="{{currentStep === 3}}">
+    <scroll-view scroll-y class="wifi-guide-scroll">
+
+      <!-- 步骤列表 -->
+      <view class="guide-steps">
+
+        <view class="guide-step">
+          <view class="step-num-badge">1</view>
+          <text class="guide-step-text">开启设备</text>
+        </view>
+
+        <view class="guide-step">
+          <view class="step-num-badge">2</view>
+          <text class="guide-step-text">快速按两次设备电源键，等待设备播报连接网络语音</text>
+        </view>
+
+        <view class="guide-step">
+          <view class="step-num-badge">3</view>
+          <text class="guide-step-text">点击下方"去连接 WiFi"</text>
+        </view>
+
+        <view class="guide-step">
+          <view class="step-num-badge">4</view>
+          <view class="guide-step-right">
+            <text class="guide-step-text">在系统中找到 WiFi 页面选择"KDPet-xxxx"进行连接</text>
+            <!-- WLAN 示意卡片 -->
+            <view class="wlan-card">
+              <text class="wlan-label">WLAN</text>
+              <view class="wlan-item">
+                <text class="wlan-ssid">KDPet-xxxx</text>
+                <text class="wlan-arrow">›</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="guide-step">
+          <view class="step-num-badge">5</view>
+          <text class="guide-step-text">返回 App 继续操作</text>
+        </view>
+
+      </view>
+
+      <!-- 操作按钮区 -->
+      <view class="wifi-actions">
+        <view class="action-btn primary-btn" bindtap="goConnectWifi">去连接 WiFi</view>
+        <view class="action-btn connected-btn" bindtap="sendWifiConfig">已连接 WiFi</view>
+        <view class="bind-hint" bindtap="goBindDevice">设备播报验证码，去绑定设备</view>
+      </view>
+
+    </scroll-view>
+  </view>
+
+  <!-- ── 步骤4: 连接中 ── -->
+  <view class="step-wrap center" wx:if="{{currentStep === 4}}">
+    <view class="connecting-anim">
+      <view class="wave-ring"></view>
+      <view class="wave-ring w2"></view>
+      <view class="wave-ring w3"></view>
+      <text class="connecting-core">⚙</text>
+    </view>
+    <text class="step-title mt-40">正在连接...</text>
+    <text class="step-subtitle">请保持设备处于配网模式</text>
+  </view>
+
+  <!-- ── 步骤5: 连接结果 ── -->
+  <view class="step-wrap center" wx:if="{{currentStep === 5}}">
+    <view class="result-icon-wrap {{bindResult.success ? 'success' : 'fail'}}">
+      <text class="result-icon">{{bindResult.success ? '✓' : '✗'}}</text>
+    </view>
+    <text class="step-title mt-40">{{bindResult.success ? '连接成功' : '连接失败'}}</text>
+    <text class="step-subtitle">{{bindResult.success ? '设备已成功绑定到您的账号' : '请检查设备状态后重试'}}</text>
+    <view class="result-actions">
+      <view class="action-btn outline-btn" bindtap="restart">重新连接</view>
+      <view class="action-btn primary-btn" bindtap="finishBind" wx:if="{{bindResult.success}}">完成</view>
+    </view>
+  </view>
+
+</view>

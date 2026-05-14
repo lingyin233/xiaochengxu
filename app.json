@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/device/device",
+    "pages/discover/discover",
+    "pages/mine/mine",
+    "pages/connect/connect",
+    "pages/login/login_password",
+    "pages/mine/account-security",
+    "pages/mine/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "智能宠物助手",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/device/device",
+        "text": "设备",
+        "iconPath": "images/device-tab.png",
+        "selectedIconPath": "images/device-tab-active.png"
+      },
+      {
+        "pagePath": "pages/discover/discover",
+        "text": "发现",
+        "iconPath": "images/discover-tab.png",
+        "selectedIconPath": "images/discover-tab-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/mine-tab.png",
+        "selectedIconPath": "images/mine-tab-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

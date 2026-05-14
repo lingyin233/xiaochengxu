@@ -1,0 +1,61 @@
+<view class="mine-container">
+
+<!-- 头部：头像 + 手机号 + 修改按钮 -->
+<view class="user-header" style="padding-top: {{headerPaddingTop}}px;">
+  <!-- 头像圆圈（显示手机号首位数字） -->
+  <view class="avatar-circle" bindtap="handleNicknameArea">
+    <text class="avatar-text">{{avatarLetter}}</text>
+  </view>
+
+  <!-- 手机号 -->
+  <text class="user-phone" wx:if="{{isLoggedIn}}">{{userInfo.phone || ''}}</text>
+  <text class="user-phone" wx:else bindtap="goLogin">注册 / 登录</text>
+
+  <!-- 修改个人信息按钮 -->
+  <view class="edit-btn" wx:if="{{isLoggedIn}}" bindtap="handleNicknameArea">
+    <text class="edit-icon-text">✏</text>
+    <text class="edit-btn-text">修改个人信息</text>
+  </view>
+</view>
+
+<!-- 功能列表卡片 -->
+<view class="func-card">
+  <view class="func-item" bindtap="navigateTo" data-url="/pages/mine/feedback">
+    <view class="func-icon-wrap green">
+      <text class="func-icon">💬</text>
+    </view>
+    <text class="func-label">帮助与反馈</text>
+    <text class="func-arrow">›</text>
+  </view>
+
+  <view class="func-divider"></view>
+
+  <view class="func-item" bindtap="navigateTo" data-url="/pages/mine/update">
+    <view class="func-icon-wrap blue">
+      <text class="func-icon">🔄</text>
+    </view>
+    <text class="func-label">检查App更新</text>
+    <text class="func-arrow">›</text>
+  </view>
+
+  <view class="func-divider"></view>
+
+  <view class="func-item" bindtap="navigateTo" data-url="/pages/mine/settings">
+    <view class="func-icon-wrap orange">
+      <text class="func-icon">⚙️</text>
+    </view>
+    <text class="func-label">设置</text>
+    <text class="func-arrow">›</text>
+  </view>
+</view>
+
+<!-- 品牌信息卡片 -->
+<view class="brand-card">
+  <view class="brand-logo-wrap">
+    <text class="brand-logo-text">obexx</text>
+    <text class="brand-logo-sub">欧博思</text>
+  </view>
+  <text class="brand-slogan">创造AI美好生活</text>
+</view>
+
+</view>

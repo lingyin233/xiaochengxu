@@ -1,0 +1,647 @@
+/* ── 全局 ── */
+page {
+  background: #f0f2f5;
+}
+
+.container {
+  min-height: 100vh;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 60rpx;
+}
+
+/* ── 导航栏 ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  height: 88rpx;
+  background: #ffffff;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.navbar-left, .navbar-right {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-back-icon {
+  font-size: 56rpx;
+  color: #333;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+.navbar-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  letter-spacing: 1rpx;
+}
+
+/* ── 进度条 ── */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 30rpx 12rpx;
+  background: #ffffff;
+  gap: 20rpx;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6rpx;
+  background: #e8eaf0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 6rpx;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  font-size: 22rpx;
+  color: #999;
+  min-width: 48rpx;
+}
+
+/* ── 步骤容器 ── */
+.step-wrap {
+  flex: 1;
+  padding: 0 30rpx;
+  padding-top: 40rpx;
+}
+
+.step-wrap.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80rpx;
+}
+
+/* ── Hero 区域 ── */
+.step-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.hero-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+  box-shadow: 0 12rpx 32rpx rgba(102,126,234,0.35);
+}
+
+.hero-icon-wrap.purple { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 12rpx 32rpx rgba(124,58,237,0.3); }
+.hero-icon-wrap.blue   { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: 0 12rpx 32rpx rgba(2,132,199,0.3); }
+.hero-icon-wrap.green  { background: linear-gradient(135deg, #4ade80, #16a34a); box-shadow: 0 12rpx 32rpx rgba(22,163,74,0.3); }
+
+.hero-icon {
+  font-size: 56rpx;
+}
+
+.step-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.step-subtitle {
+  font-size: 26rpx;
+  color: #888;
+  text-align: center;
+}
+
+/* ── 加载 ── */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+  gap: 24rpx;
+}
+
+.spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 6rpx solid #e8eaf0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ── 设备类型卡片 ── */
+.device-type-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.device-type-card {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  gap: 20rpx;
+}
+
+.card-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #f0f4ff, #e8edff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon {
+  font-size: 40rpx;
+}
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.card-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+.card-arrow {
+  font-size: 44rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+/* ── 二维码区域 ── */
+.qr-frame {
+  position: relative;
+  width: 400rpx;
+  height: 400rpx;
+  margin: 0 auto 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+}
+
+.qr-corner {
+  position: absolute;
+  width: 48rpx;
+  height: 48rpx;
+  border-color: #667eea;
+  border-style: solid;
+}
+
+.qr-corner.tl { top: 20rpx; left: 20rpx; border-width: 6rpx 0 0 6rpx; border-radius: 6rpx 0 0 0; }
+.qr-corner.tr { top: 20rpx; right: 20rpx; border-width: 6rpx 6rpx 0 0; border-radius: 0 6rpx 0 0; }
+.qr-corner.bl { bottom: 20rpx; left: 20rpx; border-width: 0 0 6rpx 6rpx; border-radius: 0 0 0 6rpx; }
+.qr-corner.br { bottom: 20rpx; right: 20rpx; border-width: 0 6rpx 6rpx 0; border-radius: 0 0 6rpx 0; }
+
+.qr-placeholder-icon {
+  font-size: 160rpx;
+  opacity: 0.12;
+  line-height: 1;
+}
+
+.qr-hint {
+  position: absolute;
+  bottom: 28rpx;
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+/* ── 蓝牙搜索动画 ── */
+.searching-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0 60rpx;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid #38bdf8;
+  opacity: 0;
+  animation: pulse 2s ease-out infinite;
+}
+
+.pulse-ring.delay1 { animation-delay: 0.6s; }
+.pulse-ring.delay2 { animation-delay: 1.2s; }
+
+@keyframes pulse {
+  0%   { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.searching-label {
+  margin-top: 100rpx;
+  font-size: 28rpx;
+  color: #888;
+}
+
+/* ── 蓝牙设备列表 ── */
+.ble-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.ble-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+  gap: 16rpx;
+}
+
+.ble-icon {
+  font-size: 36rpx;
+}
+
+.ble-info {
+  flex: 1;
+}
+
+.ble-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.ble-mac {
+  font-size: 20rpx;
+  color: #bbb;
+  display: block;
+}
+
+.tag-btn {
+  padding: 10rpx 28rpx;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #fff;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+}
+
+/* ── WiFi 表单 ── */
+.form-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  padding: 28rpx 28rpx 20rpx;
+}
+
+.form-divider {
+  height: 1rpx;
+  background: #f4f4f6;
+  margin: 0 28rpx;
+}
+
+.form-label {
+  font-size: 24rpx;
+  color: #aaa;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+.form-input {
+  font-size: 30rpx;
+  color: #1a1a2e;
+  height: 60rpx;
+}
+
+.input-placeholder {
+  color: #ddd;
+  font-size: 28rpx;
+}
+
+.tip-bar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  background: #fffbeb;
+  border-radius: 14rpx;
+  margin-bottom: 40rpx;
+}
+
+.tip-icon {
+  font-size: 28rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #d97706;
+}
+
+/* ── 连接动画 ── */
+.connecting-anim {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave-ring {
+  position: absolute;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(102,126,234,0.4);
+  animation: wave 2s ease-out infinite;
+}
+
+.wave-ring.w2 { animation-delay: 0.6s; border-color: rgba(102,126,234,0.25); }
+.wave-ring.w3 { animation-delay: 1.2s; border-color: rgba(102,126,234,0.12); }
+
+@keyframes wave {
+  0%   { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.connecting-core {
+  font-size: 80rpx;
+  animation: spin 2s linear infinite;
+}
+
+/* ── 结果 ── */
+.result-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-icon-wrap.success {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  box-shadow: 0 12rpx 40rpx rgba(22,163,74,0.35);
+}
+
+.result-icon-wrap.fail {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+  box-shadow: 0 12rpx 40rpx rgba(220,38,38,0.3);
+}
+
+.result-icon {
+  font-size: 72rpx;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 60rpx;
+}
+
+/* ── 按钮 ── */
+.btn-group {
+  margin-top: 16rpx;
+}
+
+.action-btn {
+  width: 100%;
+  height: 96rpx;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 2rpx;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  box-shadow: 0 10rpx 28rpx rgba(102,126,234,0.4);
+}
+
+.outline-btn {
+  background: #ffffff;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+}
+
+/* ── 空状态 ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0 40rpx;
+  gap: 16rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #bbb;
+}
+
+/* ── 帮助 ── */
+.help-row {
+  text-align: center;
+  padding: 32rpx 0 0;
+}
+
+.help-link {
+  font-size: 26rpx;
+  color: #667eea;
+}
+
+/* ── 工具类 ── */
+.mt-30 { margin-top: 30rpx; }
+.mt-40 { margin-top: 40rpx; }
+
+/* ── WiFi 引导页 ── */
+.wifi-guide-scroll {
+  height: calc(100vh - 180rpx);
+}
+
+.guide-steps {
+  padding: 20rpx 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40rpx;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 28rpx;
+}
+
+.step-num-badge {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #1890ff;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.guide-step-text {
+  font-size: 30rpx;
+  color: #333333;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.guide-step-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* WLAN 示意卡片 */
+.wlan-card {
+  background: #f7f8fa;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.wlan-label {
+  font-size: 26rpx;
+  color: #262626;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 14rpx;
+}
+
+.wlan-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 10rpx;
+  padding: 18rpx 20rpx;
+}
+
+.wlan-ssid {
+  font-size: 28rpx;
+  color: #262626;
+}
+
+.wlan-arrow {
+  font-size: 36rpx;
+  color: #999;
+}
+
+/* 操作按钮区 */
+.wifi-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx 40rpx;
+  gap: 0;
+}
+
+.connected-btn {
+  background: transparent;
+  color: #1890ff;
+  font-size: 34rpx;
+  font-weight: 600;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 16rpx;
+}
+
+.bind-hint {
+  font-size: 26rpx;
+  color: #1890ff;
+  margin-top: 48rpx;
+  text-align: center;
+}
+
+/* 覆盖步骤3 primary-btn 颜色为蓝色（与安卓一致） */
+.step-wrap .wifi-actions .primary-btn {
+  background: #1890ff;
+  box-shadow: 0 10rpx 28rpx rgba(24,144,255,0.35);
+  border-radius: 16rpx;
+  height: 96rpx;
+  font-size: 34rpx;
+}

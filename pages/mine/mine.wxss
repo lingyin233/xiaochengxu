@@ -1,0 +1,160 @@
+page { background: #f0f2f5; }
+
+.mine-container {
+  min-height: 100vh;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 60rpx;
+}
+
+/* ── 头部 ── */
+.user-header {
+  width: 100%;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 30rpx 48rpx;
+}
+
+/* 蓝色头像圆圈 */
+.avatar-circle {
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 50%;
+  background: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+  box-shadow: 0 8rpx 32rpx rgba(24,144,255,0.3);
+}
+
+.avatar-text {
+  font-size: 88rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* 手机号 */
+.user-phone {
+  font-size: 36rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-bottom: 28rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 修改个人信息按钮 */
+.edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 36rpx;
+  background: #1890ff;
+  border-radius: 40rpx;
+}
+
+.edit-icon-text {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.edit-btn-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ── 功能卡片 ── */
+.func-card {
+  width: calc(100% - 60rpx);
+  background: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin: 0 30rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.func-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 30rpx;
+  gap: 24rpx;
+}
+
+.func-icon-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.func-icon-wrap.green  { background: #e8f8e8; }
+.func-icon-wrap.blue   { background: #e6f4ff; }
+.func-icon-wrap.orange { background: #fff3e0; }
+
+.func-icon { font-size: 34rpx; }
+
+.func-label {
+  flex: 1;
+  font-size: 30rpx;
+  color: #1a1a1a;
+}
+
+.func-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+.func-divider {
+  height: 1rpx;
+  background: #f5f5f5;
+  margin: 0 30rpx;
+}
+
+/* ── 品牌卡片 ── */
+.brand-card {
+  width: calc(100% - 60rpx);
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin: 0 30rpx;
+  padding: 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.brand-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.brand-logo-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1890ff;
+  letter-spacing: 2rpx;
+}
+
+.brand-logo-sub {
+  font-size: 22rpx;
+  color: #aaa;
+  letter-spacing: 4rpx;
+}
+
+.brand-slogan {
+  font-size: 26rpx;
+  color: #999;
+}

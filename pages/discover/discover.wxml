@@ -1,0 +1,8 @@
+<view class="discover-container">
+  <!-- 占位页面 -->
+  <view class="placeholder">
+    <image class="placeholder-icon" src="/images/discover.png" mode="aspectFit"/>
+    <text class="placeholder-title">发现</text>
+    <text class="placeholder-desc">更多精彩功能，敬请期待</text>
+  </view>
+</view>

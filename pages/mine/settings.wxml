@@ -1,0 +1,42 @@
+<view class="settings-container">
+  <view class="settings-list">
+    <!-- [新增] 账号与安全 -->
+    <view class="settings-item" bindtap="navigateTo" data-url="/pages/mine/account-security">
+      <text class="item-label">账号与安全</text>
+      <view class="item-right">
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"/>
+      </view>
+    </view>
+
+    <view class="settings-item">
+      <text class="item-label">消息通知</text>
+      <switch checked="{{settings.notification}}" bindchange="onNotificationChange" color="#667eea"/>
+    </view>
+
+    <view class="settings-item" bindtap="navigateTo" data-url="/pages/mine/language">
+      <text class="item-label">语言</text>
+      <view class="item-right">
+        <text class="item-value">{{currentLanguage}}</text>
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"/>
+      </view>
+    </view>
+
+    <view class="settings-item">
+      <text class="item-label">关于我们</text>
+      <view class="item-right">
+        <text class="item-value">v1.0.0</text>
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"/>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-list">
+    <view class="settings-item" bindtap="clearCache">
+      <text class="item-label">清除缓存</text>
+      <view class="item-right">
+        <text class="item-value">{{cacheSize}}</text>
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"/>
+      </view>
+    </view>
+  </view>
+</view>

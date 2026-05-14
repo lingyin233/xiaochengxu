@@ -1,0 +1,285 @@
+page { background: #ffffff; }
+
+.device-container {
+  min-height: 100vh;
+  background: #ffffff;
+  padding-bottom: 60rpx;
+}
+
+/* 头部问候 */
+.device-header {
+  padding: 48rpx 36rpx 24rpx;
+}
+
+.greeting {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* 连接设备大卡片（无设备时） */
+.connect-card {
+  margin: 16rpx 30rpx;
+  padding: 40rpx 36rpx;
+  background: #eef6ff;
+  border: 2rpx solid #1890ff;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.connect-card-icon {
+  flex-shrink: 0;
+}
+
+.icon-circle {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-plus {
+  font-size: 40rpx;
+  color: #ffffff;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+.connect-card-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1890ff;
+}
+
+/* 设备列表区域 */
+.device-section {
+  margin: 16rpx 30rpx 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #f0f0f0;
+  overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 30rpx 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.device-count {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+.device-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.device-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.device-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.device-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: #eef6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-icon-emoji { font-size: 36rpx; }
+
+.device-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.device-name {
+  font-size: 30rpx;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.device-type {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.device-status {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.status-badge {
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.status-badge.online  { background: #e8f5e9; color: #4caf50; }
+.status-badge.offline { background: #ffebee; color: #f44336; }
+
+.arrow-text {
+  font-size: 40rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+/* 添加更多按钮 */
+.add-more {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx 30rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.add-more-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #eef6ff;
+  color: #1890ff;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-more-text {
+  font-size: 28rpx;
+  color: #1890ff;
+}
+
+/* 角色设置 */
+.character-section {
+  margin: 0 30rpx 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #f0f0f0;
+  overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.character-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  gap: 20rpx;
+}
+
+.character-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+}
+
+.character-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.character-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.character-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 角色弹窗 */
+.character-popup-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+}
+
+.character-popup {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx;
+  max-height: 70vh;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.popup-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.popup-close {
+  font-size: 36rpx;
+  color: #aaa;
+  padding: 10rpx;
+}
+
+.character-scroll { max-height: 50vh; }
+
+.character-card-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #f9f9f9;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+  gap: 20rpx;
+}
+
+.character-card-item.active {
+  border-color: #1890ff;
+  background: #eef6ff;
+}
+
+.check-mark {
+  font-size: 36rpx;
+  color: #1890ff;
+  font-weight: 700;
+}

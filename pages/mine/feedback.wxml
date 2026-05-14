@@ -1,0 +1,45 @@
+<view class="feedback-container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">反馈类型</text>
+      <picker mode="selector" range="{{feedbackTypes}}" bindchange="onTypeChange">
+        <view class="picker-value">{{feedbackType || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">问题描述</text>
+      <textarea
+        class="form-textarea"
+        value="{{content}}"
+        bindinput="onContentInput"
+        placeholder="请详细描述您遇到的问题或建议"
+        maxlength="500"
+      />
+      <text class="char-count">{{content.length}}/500</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">上传图片（可选）</text>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
+          <image class="image-preview" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"/>
+          <image class="delete-icon" src="/images/close.png" mode="aspectFit" bindtap="deleteImage" data-index="{{index}}"/>
+        </view>
+        <view class="image-upload" wx:if="{{images.length < 3}}" bindtap="chooseImage">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">联系方式（可选）</text>
+      <input class="form-input" value="{{contact}}" bindinput="onContactInput" placeholder="请输入手机号或邮箱"/>
+    </view>
+  </view>
+
+  <view class="submit-section">
+    <button class="btn btn-primary submit-btn" bindtap="submitFeedback">提交反馈</button>
+  </view>
+</view>
